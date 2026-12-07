@@ -1,3 +1,13 @@
+## DuelPad Zen 16 – MagicBoots S5 Compatibility
+
+This fork includes an experimental DuelPad Zen 16 firmware build
+based on GP2040-CE v0.8.0 Beta 1, successfully tested with the
+Mayflash MagicBoots S5 on PlayStation 5.
+
+For installation instructions, hardware testing results and known
+limitations, see the [DuelPadZen Compatibility Guide](DUELPADZEN.md).
+
+
 <p align="center">
   <a href="https://gp2040-ce.info">
     <img alt="GP2040-CE" src="https://raw.githubusercontent.com/OpenStickCommunity/Site/main/docs/assets/images/gp2040-ce-logo.png" />

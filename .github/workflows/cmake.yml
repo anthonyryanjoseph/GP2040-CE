@@ -2,7 +2,7 @@ name: CMake
 
 on:
   push:
-    branches: ["main"]
+    branches: ["main", "duelpadzen-s5"]
   pull_request:
     branches: ["main"]
   #  pull_request_target:
@@ -23,6 +23,7 @@ on:
           - PicoW
           - Pico2
           - BentoBox
+          - DuelPadZen
           - FlatboxRev4
           - FlatboxRev5
           - FlatboxRev5RGB
@@ -131,7 +132,7 @@ jobs:
     runs-on: ubuntu-22.04
     strategy:
       matrix:
-        GP2040_BOARDCONFIG: ${{ github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON(needs.build-config-list.outputs.matrix) }}
+        GP2040_BOARDCONFIG: ${{ github.ref_name == 'duelpadzen-s5' && fromJSON('["DuelPadZen"]') || github.event_name == 'workflow_dispatch' && github.event.inputs.board_config != '' && fromJSON(format('["{0}"]', github.event.inputs.board_config)) || fromJSON(needs.build-config-list.outputs.matrix) }}
     steps:
       - name: Setup cmake
         uses: jwlawson/actions-setup-cmake@v2
